@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -40,19 +41,6 @@ pipeline {
                         docker logout
                     '''
                 }
-            }
-        }
-
-        stage('Deploy MySQL') {
-            steps {
-                sh '''
-                    docker network create app-network || true
-                    docker rm -f mysql || true
-                    docker run -d --name mysql --network app-network \
-                        -e MYSQL_ROOT_PASSWORD=root \
-                        -e MYSQL_DATABASE=test_db \
-                        mysql:8.0
-                '''
             }
         }
 
